@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { createRoot } from "react-dom/client";
 import "./dashboard.css";
+import { safeHttpUrl } from "./lib/safe-url";
 
 // ─── Types ──────────────────────────────────────────────────────
 
@@ -687,7 +688,7 @@ function App() {
                       <td>
                         <div className="company-name">
                           {f.company_website ? (
-                            <a href={f.company_website} target="_blank" rel="noopener">
+                            <a href={safeHttpUrl(f.company_website)} target="_blank" rel="noopener">
                               {f.company_name}
                             </a>
                           ) : f.company_name}
@@ -715,7 +716,7 @@ function App() {
                       </td>
                       <td>
                         {f.source_url ? (
-                          <a href={f.source_url} target="_blank" rel="noopener" className="source-badge">
+                          <a href={safeHttpUrl(f.source_url)} target="_blank" rel="noopener" className="source-badge">
                             {f.source}
                           </a>
                         ) : <span className="source-badge">{f.source}</span>}
@@ -773,7 +774,7 @@ function App() {
                       <td>
                         <div className="company-name">
                           {j.company_website ? (
-                            <a href={j.company_website} target="_blank" rel="noopener">
+                            <a href={safeHttpUrl(j.company_website)} target="_blank" rel="noopener">
                               {j.company_name}
                             </a>
                           ) : j.company_name}
@@ -783,7 +784,7 @@ function App() {
                         )}
                       </td>
                       <td>
-                        <a href={j.url} target="_blank" rel="noopener" className="job-title-link">
+                        <a href={safeHttpUrl(j.url)} target="_blank" rel="noopener" className="job-title-link">
                           {j.title}
                         </a>
                         {j.posted_date && (
@@ -827,7 +828,7 @@ function App() {
                           </a>
                         )}
                         {j.recruiter_linkedin && (
-                          <a href={j.recruiter_linkedin} target="_blank" rel="noopener" className="contact-link linkedin">
+                          <a href={safeHttpUrl(j.recruiter_linkedin)} target="_blank" rel="noopener" className="contact-link linkedin">
                             LinkedIn
                           </a>
                         )}
@@ -884,7 +885,7 @@ function App() {
                         <td rowSpan={recs.length}>
                           <div className="company-name">
                             {company.website ? (
-                              <a href={company.website} target="_blank" rel="noopener">
+                              <a href={safeHttpUrl(company.website)} target="_blank" rel="noopener">
                                 {company.name}
                               </a>
                             ) : company.name}
@@ -929,7 +930,7 @@ function App() {
                       </td>
                       <td>
                         {r.linkedin_url ? (
-                          <a href={r.linkedin_url} target="_blank" rel="noopener" className="contact-link linkedin">
+                          <a href={safeHttpUrl(r.linkedin_url)} target="_blank" rel="noopener" className="contact-link linkedin">
                             Profile
                           </a>
                         ) : (
