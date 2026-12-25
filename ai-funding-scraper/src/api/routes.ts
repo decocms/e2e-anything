@@ -1,6 +1,7 @@
 import { getDb } from "../db";
 import * as queries from "../db/queries";
 import { generateOutreachCsv } from "../outreach/generate";
+import { safeHttpUrl } from "../lib/safe-url";
 
 export function buildRoutes(dashboard: any) {
   return {
@@ -215,6 +216,10 @@ export function buildRoutes(dashboard: any) {
           const existing = queries.findCompanyByNormalizedName(db, normalizedName);
           if (existing) {
             return Response.json({ id: existing.id, name: existing.name, status: "already_exists" });
+          }
+
+          if (body.website && !safeHttpUrl(body.website)) {
+            return Response.json({ error: "website must be an http(s) URL" }, { status: 400 });
           }
 
           const domain = body.domain || (body.website ? extractDomain(body.website) : null);
