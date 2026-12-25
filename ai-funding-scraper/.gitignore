@@ -5,3 +5,7 @@ node_modules/
 *.sqlite-shm
 *.sqlite-wal
 .claude/worktrees/
+
+# Generated data (databases, outreach exports) stays local
+data/*
+!data/.gitkeep
